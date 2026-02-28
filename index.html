@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matrimonial BioData Form</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f7f6;
+        }
+        .form-container { 
+            border: 2px solid #0056b3; 
+            padding: 30px; 
+            width: 350px; 
+            border-radius: 8px;
+            margin: 50px auto; /* এই লাইনটি ফর্মটিকে মাঝখানে নিয়ে আসবে */
+            background-color: white;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1); /* দেখতে সুন্দর লাগার জন্য হালকা শ্যাডো দেওয়া হয়েছে */
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"], select { 
+            width: 100%; 
+            padding: 8px; 
+            box-sizing: border-box; 
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .error-message { 
+            color: red; 
+            font-size: 13px; 
+            display: none;
+            margin-top: 5px;
+        }
+        .submit-btn {
+            padding: 10px 20px; 
+            background: #0056b3; 
+            color: white; 
+            border: none; 
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background: #003d82;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2 style="text-align: center; color: #0056b3; margin-top: 0;">Matrimonial BioData</h2>
+
+    <form id="bioForm" onsubmit="return validateForm()">
+
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="name" placeholder="Enter Full Name">
+            <span id="nameError" class="error-message">Name is required</span>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" id="age" placeholder="Enter Age">
+            <span id="ageError" class="error-message">Valid age (18 or older) is required</span>
+        </div>
+
+        <div class="form-group">
+            <label>Religion:</label>
+            <select id="religion">
+                <option value="">--Select Religion--</option>
+                <option value="Islam">Islam</option>
+                <option value="Hinduism">Hinduism</option>
+                <option value="Christianity">Christianity</option>
+                <option value="Buddhism">Buddhism</option>
+            </select>
+            <span id="religionError" class="error-message">Please select your religion</span>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number:</label>
+            <input type="text" id="phone" placeholder="Enter 11-digit Number">
+            <span id="phoneError" class="error-message">Enter a valid 11-digit phone number</span>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit BioData</button>
+
+    </form>
+</div>
+
+<script>
+    function validateForm() {
+        var isValid = true;
+
+        var name = document.getElementById("name").value;
+        var age = document.getElementById("age").value;
+        var religion = document.getElementById("religion").value;
+        var phone = document.getElementById("phone").value;
+
+        document.getElementById("nameError").style.display = "none";
+        document.getElementById("ageError").style.display = "none";
+        document.getElementById("religionError").style.display = "none";
+        document.getElementById("phoneError").style.display = "none";
+
+        if (name.trim() == "") {
+            document.getElementById("nameError").style.display = "block";
+            isValid = false;
+        }
+
+        if (age == "" || age < 18) {
+            document.getElementById("ageError").style.display = "block";
+            isValid = false;
+        }
+
+        if (religion == "") {
+            document.getElementById("religionError").style.display = "block";
+            isValid = false;
+        }
+
+        if (phone == "" || phone.length != 11 || isNaN(phone)) {
+            document.getElementById("phoneError").style.display = "block";
+            isValid = false;
+        }
+
+        if (isValid == true) {
+            alert("Validation Successful! BioData Submitted.");
+            return false; 
+        }
+
+        return isValid; 
+    }
+</script>
+
+</body>
+</html>
